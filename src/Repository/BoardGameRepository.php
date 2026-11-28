@@ -16,6 +16,20 @@ class BoardGameRepository extends ServiceEntityRepository
         parent::__construct($registry, BoardGame::class);
     }
 
+    /**
+    * @return BoardGame[] Returns an array of BoardGame objects
+    */
+   public function isBoardGameFull(int $boardGameId): array
+   {
+       return $this->createQueryBuilder('b')
+           ->andWhere('b.numberPlayer >= b.maxPlayer')
+           ->andWhere('b.id = :boardGameId')
+           ->setParameter('boardGameId', $boardGameId)
+           ->getQuery()
+           ->getResult()
+       ;
+   }
+
 //    /**
 //     * @return BoardGame[] Returns an array of BoardGame objects
 //     */

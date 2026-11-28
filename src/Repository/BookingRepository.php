@@ -31,6 +31,20 @@ class BookingRepository extends ServiceEntityRepository
        ;
    }
 
+   /**
+     * Search the party games by name.
+     *
+     * @return Booking[] Returns an array of Oeuvre objects
+     */
+    public function searchByPartyGame(string $partyGameName): array {
+        return $this->createQueryBuilder('b')
+            ->join("b.partyGame", "pg")
+            ->andWhere("pg.partyGameName LIKE :partyGameName")
+            ->setParameter("partyGameName", '%' . $partyGameName . '%')
+            ->getQuery()
+            ->getResult();
+    }
+
 
 //    /**
 //     * @return Booking[] Returns an array of Booking objects

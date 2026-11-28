@@ -2,19 +2,16 @@
 
 {% block title %}Hello BookingController!{% endblock %}
 
-{% block body %}
+{% block stylesheets %}
     <style>
-        .example-wrapper {
-            margin: 1em auto;
-            max-width: 800px;
-            width: 95%;
-            font: 18px/1.5 sans-serif;
-        }
-        .example-wrapper code {
-            background: #f5f5f5;
-            padding: 2px 6px;
+        .booking-list {
+            display: flex;
+            flex-direction: column;
         }
     </style>
+{% endblock %}
+
+{% block body %}
 
     <div class="example-wrapper">
         <h1>Welcome on your booking page ! ✅</h1>
@@ -28,25 +25,8 @@
             <p>No booking yet</p>
             <a href="{{ path("app_party_game") }}">See Party Game List</a>
         {% else %}
-            <ul>
-                {% for booking in bookings %}
-                    <li>{{ booking.partyGame.partyGameName }}</li>
-                    <li>{{ booking.bookingDate|date('d-m-Y H:i') }}</li>
-                    <li>Status: {{ booking.status.value }}</li>
-                    {% if booking.status.value == "Booked" %}
-                        <form action="{{ path("app_booking_cancel", {'id': booking.id}) }}" method="POST">
-                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('cancel_' ~ booking.id) }}">
-                            <button type="submit">Cancel</button>
-                        </form>
-                    {% endif %}
-                    {% if booking.status.value == "Canceled" %}
-                        <form action="{{ path("app_booking_delete", {'id': booking.id}) }}" method="POST">
-                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('delete_' ~ booking.id) }}">
-                            <button type="submit">Delete</button>
-                        </form>
-                    {% endif %}
-                {% endfor %}
-            </ul>
+            {{ component("BookingSearch") }}
+            <a href="{{ path("app_party_game") }}">Back to party game list</a>
         {% endif %}
     </div>
 {% endblock %}

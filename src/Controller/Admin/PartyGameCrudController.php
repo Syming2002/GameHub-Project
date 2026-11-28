@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\PartyGame;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
@@ -23,7 +24,8 @@ class PartyGameCrudController extends AbstractCrudController
             IdField::new("id")->hideOnForm(),
             TextField::new("partyGameName"),
             TextEditorField::new("partyGameDescription"),
-            AssociationField::new("boardGame")
+            AssociationField::new("boardGame"),
+            DateTimeField::new("partyGameDateTime", "Party Game Begin Time")
         ];
     }
     

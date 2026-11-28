@@ -1,0 +1,36 @@
+{% block stylesheets %}
+  <style>
+    .inner-card-div {
+      display: flex;
+      flex-direction: column;
+      background-color: grey;
+      align-items: center;
+      padding: 15px;
+      border-radius: 15px;
+    }
+    .book-button {
+      background-color: black;
+      padding: 15px;
+      color: white;
+      border-radius: 15px;
+    }
+  </style>
+{% endblock %}
+
+<div{{ attributes }} class="inner-card-div">
+  <h3>Party game name: {{ booking.partyGame.partyGameName }}</h3>
+  <p>Status: {{ booking.status.value }}</p>
+  <p>Party Game Meeting Time: {{ booking.partyGame.partyGameDateTime|date('d-m-Y H:i') }}</p>
+  {% if booking.status.value == "Booked" %}
+    <form action="{{ path("app_booking_cancel", {'id': booking.id}) }}" method="POST">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token('cancel_' ~ booking.id) }}">
+      <button type="submit">Cancel</button>
+    </form>
+  {% endif %}
+  {% if booking.status.value == "Canceled" %}
+    <form action="{{ path("app_booking_delete", {'id': booking.id}) }}" method="POST">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token('delete_' ~ booking.id) }}">
+      <button type="submit">Delete</button>
+    </form>
+  {% endif %}
+</div>

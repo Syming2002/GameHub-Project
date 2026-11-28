@@ -7,6 +7,7 @@ use App\Entity\Booking;
 use App\Entity\PartyGame;
 use App\Entity\User;
 use App\Enum\BookingStatus;
+use App\Repository\BoardGameRepository;
 use App\Repository\BookingRepository;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
@@ -25,7 +26,8 @@ final class BookingController extends AbstractController
         EntityManagerInterface $entityManager,
         BoardGame $boardGame,
         PartyGame $partyGame,
-        BookingRepository $bookingRepository
+        BookingRepository $bookingRepository,
+        BoardGameRepository $boardGameRepository
     ): Response
     {
 
@@ -34,7 +36,7 @@ final class BookingController extends AbstractController
             $request->request->get("_csrf_token")
         )) {
             $this->addFlash('error', "Token is invalid");
-            return $this->redirectToRoute('app_board_game');
+            return $this->redirectToRoute('app_party_game');
         }
 
         $user = $this->getUser();
@@ -46,13 +48,19 @@ final class BookingController extends AbstractController
         $existingBooking = $bookingRepository->searchByUserAndPartyGame($user, $partyGame);
         if ($existingBooking) {
             $this->addFlash('error', "You have already registered for this party game");
-            return $this->redirectToRoute("app_board_game");
+            return $this->redirectToRoute("app_party_game");
+        }
+
+        $isFullPlace = $boardGameRepository->isBoardGameFull($boardGame->getId());
+
+        if ($isFullPlace) {
+            $this->addFlash('error', "You can't book a board game that has no place available");
+            return $this->redirectToRoute("app_party_game");
         }
 
         $date = new DateTimeImmutable();
 
         $booking = new Booking();
-        // $boardGame = new BoardGame();
 
         $booking->setUser($user);
         $booking->setPartyGame($partyGame);

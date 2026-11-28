@@ -20,7 +20,7 @@ class GamehubSecurityController extends AbstractController
         $lastUsername = $authenticationUtils->getLastUsername();
 
         if ($request->isMethod("POST")) {
-            return $this->redirectToRoute("app_board_game");
+            return $this->redirectToRoute("app_show_booking");
         }
 
         return $this->render('gamehubsecurity/login.html.twig', [

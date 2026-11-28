@@ -1,0 +1,29 @@
+{% block stylesheets %}
+  <style>
+    .inner-card-div {
+      display: flex;
+      flex-direction: column;
+      background-color: grey;
+      align-items: center;
+      padding: 15px;
+      border-radius: 15px;
+    }
+    .book-button {
+      background-color: black;
+      padding: 15px;
+      color: white;
+      border-radius: 15px;
+    }
+  </style>
+{% endblock %}
+
+<div{{ attributes }} class="inner-card-div">
+  <h3 class="party-game-card-h3">
+    {{ partyGame.partyGameName }}
+  </h3>
+  <p>Meeting Time: {{ partyGame.partyGameDateTime|date('d/m/Y H:i') }}</p>
+  <form action="{{ path("app_booking", {'id': partyGame.id}) }}" method="POST">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('book_' ~ partyGame.id) }}">
+    <button class="book-button" type="submit">Book</button>     
+  </form>
+</div>

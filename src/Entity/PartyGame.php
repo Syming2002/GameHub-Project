@@ -34,6 +34,9 @@ class PartyGame
     #[ORM\OneToMany(targetEntity: Booking::class, mappedBy: 'partyGame')]
     private Collection $booking;
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $partyGameDateTime = null;
+
     public function __construct()
     {
         $this->booking = new ArrayCollection();
@@ -118,6 +121,18 @@ class PartyGame
                 $booking->setPartyGame(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getPartyGameDateTime(): ?\DateTimeImmutable
+    {
+        return $this->partyGameDateTime;
+    }
+
+    public function setPartyGameDateTime(\DateTimeImmutable $partyGameDateTime): static
+    {
+        $this->partyGameDateTime = $partyGameDateTime;
 
         return $this;
     }
