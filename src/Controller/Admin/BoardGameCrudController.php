@@ -25,11 +25,12 @@ class BoardGameCrudController extends AbstractCrudController
             IdField::new('id')->hideOnForm(),
             TextField::new('title'),
             TextEditorField::new('description'),
-            IntegerField::new('numberPlayer', 'Max number of player'),
+            IntegerField::new('numberPlayer', 'Number of player'),
             TimeField::new('averageDuration', 'Average Duration')->setFormat("HH:mm"),
             IntegerField::new('minAge', 'Age minimum'),
             IntegerField::new('copyNumber', 'Number of copy of the game'),
-            AssociationField::new('category', 'Category')
+            AssociationField::new('category', 'Category'),
+            IntegerField::new('maxPlayer', 'Maximum number of player')
         ];
     }
     

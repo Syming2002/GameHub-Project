@@ -45,6 +45,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->bookings = new ArrayCollection();
     }
 
+    public function __toString()
+    {
+        return $this->userLastName . $this->userFirstName;
+    }
+
     #[Override]
     public function getUserIdentifier(): string
     {

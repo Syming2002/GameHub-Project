@@ -42,6 +42,11 @@ class PartyGame
         $this->booking = new ArrayCollection();
     }
 
+    public function __toString()
+    {
+        return $this->partyGameName;
+    }
+
     public function getId(): ?int
     {
         return $this->id;

@@ -2,12 +2,10 @@
 
 namespace App\Controller;
 
-use App\Entity\BoardGame;
 use App\Entity\Booking;
 use App\Entity\PartyGame;
 use App\Entity\User;
 use App\Enum\BookingStatus;
-use App\Repository\BoardGameRepository;
 use App\Repository\BookingRepository;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
@@ -24,10 +22,8 @@ final class BookingController extends AbstractController
     public function booking(
         Request $request,
         EntityManagerInterface $entityManager,
-        BoardGame $boardGame,
         PartyGame $partyGame,
-        BookingRepository $bookingRepository,
-        BoardGameRepository $boardGameRepository
+        BookingRepository $bookingRepository
     ): Response
     {
 
@@ -51,10 +47,15 @@ final class BookingController extends AbstractController
             return $this->redirectToRoute("app_party_game");
         }
 
-        $isFullPlace = $boardGameRepository->isBoardGameFull($boardGame->getId());
+        $boardGame = $partyGame->getBoardGame();
 
-        if ($isFullPlace) {
-            $this->addFlash('error', "You can't book a board game that has no place available");
+        if ($boardGame === null) {
+            $this->addFlash('error', 'This party game is not associated with a board game.');
+            return $this->redirectToRoute("app_party_game");
+        }
+
+        if ($boardGame->getNumberPlayer() >= $boardGame->getMaxPlayer()) {
+            $this->addFlash('error', "You can't book this board game because it has no places left.");
             return $this->redirectToRoute("app_party_game");
         }
 
