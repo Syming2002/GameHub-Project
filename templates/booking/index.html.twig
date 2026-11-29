@@ -25,7 +25,25 @@
             <p>No booking yet</p>
             <a href="{{ path("app_party_game") }}">See Party Game List</a>
         {% else %}
-            {{ component("BookingSearch") }}
+            <ul class="booking-list">
+                {% for booking in bookings %}
+                    <li>Party game name: {{ booking.partyGame.partyGameName }}</li>
+                    <li>Status: {{ booking.status.value }}</li>
+                    <li>Party Game Meeting Time: {{ booking.partyGame.partyGameDateTime|date('d-m-Y H:i') }}</li>
+                    {% if booking.status.value == "Booked" %}
+                        <form action="{{ path("app_booking_cancel", {'id': booking.id}) }}" method="POST">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('cancel_' ~ booking.id) }}">
+                            <button type="submit">Cancel</button>
+                        </form>
+                    {% endif %}
+                    {% if booking.status.value == "Canceled" %}
+                        <form action="{{ path("app_booking_delete", {'id': booking.id}) }}" method="POST">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('delete_' ~ booking.id) }}">
+                            <button type="submit">Delete</button>
+                        </form>
+                    {% endif %}
+                {% endfor %}
+            </ul>
             <a href="{{ path("app_party_game") }}">Back to party game list</a>
         {% endif %}
     </div>
