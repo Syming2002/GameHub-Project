@@ -1,3 +1,16 @@
+@import url("./party_game.css");
+@import url("./booking.css");
+@import url("./login.css");
+
 body {
-    background-color: skyblue;
+    color: azure;
+    background-color: rgb(67, 67, 67);
+    height: 100vh;
+    font-family:
+        "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: azure;
 }

@@ -2,15 +2,6 @@
 
 {% block title %}Hello BookingController!{% endblock %}
 
-{% block stylesheets %}
-    <style>
-        .booking-list {
-            display: flex;
-            flex-direction: column;
-        }
-    </style>
-{% endblock %}
-
 {% block body %}
 
     <div class="example-wrapper">
@@ -22,8 +13,8 @@
             <p class="alert alert-success">{{ message }}</p>
         {% endfor %}
         {% if bookings is empty %}
-            <p>No booking yet</p>
-            <a href="{{ path("app_party_game") }}">See Party Game List</a>
+            <p class="booking-paragraph">No booking yet</p>
+            <a class="party-game-link" href="{{ path("app_party_game") }}">See Party Game List</a>
         {% else %}
             <ul class="booking-list">
                 {% for booking in bookings %}
@@ -33,18 +24,20 @@
                     {% if booking.status.value == "Booked" %}
                         <form action="{{ path("app_booking_cancel", {'id': booking.id}) }}" method="POST">
                             <input type="hidden" name="_csrf_token" value="{{ csrf_token('cancel_' ~ booking.id) }}">
-                            <button type="submit">Cancel</button>
+                            <button class="book-button" type="submit">Cancel</button>
                         </form>
                     {% endif %}
                     {% if booking.status.value == "Canceled" %}
                         <form action="{{ path("app_booking_delete", {'id': booking.id}) }}" method="POST">
                             <input type="hidden" name="_csrf_token" value="{{ csrf_token('delete_' ~ booking.id) }}">
-                            <button type="submit">Delete</button>
+                            <button class="book-button" type="submit">Delete</button>
                         </form>
                     {% endif %}
                 {% endfor %}
             </ul>
-            <a href="{{ path("app_party_game") }}">Back to party game list</a>
+            <div class="party-game-div">
+                <a class="party-game-link" href="{{ path("app_party_game") }}">Back to party game list</a>
+            </div>
         {% endif %}
     </div>
 {% endblock %}

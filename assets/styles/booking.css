@@ -1,0 +1,48 @@
+.example-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.booking-paragraph {
+    font-size: xx-large;
+}
+
+.booking-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: darkgoldenrod;
+    width: fit-content;
+    padding: 25px;
+    height: 375px;
+    border-radius: 15px;
+    box-shadow: 2px 2px 8px gold;
+    list-style-type: none;
+    gap: 15px;
+}
+
+.party-game-div {
+    display: flex;
+    justify-content: center;
+}
+
+.party-game-link {
+    background-color: rgb(203, 203, 203);
+    color: black;
+    text-decoration: none;
+    padding: 25px;
+    border-radius: 15px;
+    transform: translateY(0px);
+    transition: transform ease 0.5s;
+}
+
+.party-game-link:hover {
+    transform: translateY(-5px);
+    background-color: rgb(216, 216, 216);
+    transition:
+        transform ease 0.5s,
+        background-color ease 0.5s;
+    cursor: pointer;
+}

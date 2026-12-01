@@ -1,19 +1,7 @@
-{% block stylesheets %}
-    <style>
-        .card-div {
-            display: flex;
-            gap: 25px;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-top: 25px;
-        }
-    </style>
-{% endblock %}
-
 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;" {{ attributes }}>
     <input style="text-align: center" type="text" data-model="partyGameName" placeholder="Search a Party Game...">
     <div class="card-div">
-        {% for partyGame in this.partyGame %}
+        {% for partyGame in this.partyGames %}
         
             {{ component("PartyGameCard", {partyGame: partyGame}) }}
         

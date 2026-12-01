@@ -1,0 +1,32 @@
+.login-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+}
+
+.mb-3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-lg {
+    background-color: rgb(203, 203, 203);
+    width: calc(150px - 25px);
+    height: 50px;
+    border-radius: 10px;
+    border: none;
+    font-family:
+        "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+    transform: translateY(0px);
+    transition: transform ease 0.5s;
+}
+
+.btn-lg:hover {
+    transform: translateY(-5px);
+    transition: transform ease 0.5s;
+    cursor: pointer;
+}

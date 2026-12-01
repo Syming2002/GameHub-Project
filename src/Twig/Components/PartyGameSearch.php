@@ -20,7 +20,7 @@ final class PartyGameSearch
         
     }
 
-    public function getPartyGame(): array {
+    public function getPartyGames(): array {
         if ($this->partyGameName === "") {
             return $this->partyGameRepository->findAll();
         }

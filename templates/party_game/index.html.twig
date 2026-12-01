@@ -3,7 +3,7 @@
 {% block title %}Hello PartyGameController!{% endblock %}
 
 {% block body %}
-    <h1 style="text-align: center">Party Games Available</h1>
+    <h1 class="party-game-title">Party Games Available</h1>
     {% for message in app.flashes('error') %}
         <p class="alert alert-danger">{{ message }}</p>
     {% endfor %}
@@ -11,6 +11,8 @@
         <p class="alert alert-success">{{ message }}</p>
     {% endfor %}
 
-    {{ component("PartyGameSearch") }}
-    <a href="{{ path("app_show_booking") }}">See your current booking list</a>
+    {{ component('PartyGameSearch') }}
+    <div class="booking-div">
+        <a class="booking-link" href="{{ path("app_show_booking") }}">See your current booking list</a>
+    </div>
 {% endblock %}

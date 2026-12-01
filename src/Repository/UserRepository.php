@@ -16,6 +16,21 @@ class UserRepository extends ServiceEntityRepository
         parent::__construct($registry, User::class);
     }
 
+//     /**
+//     * @return User[] Returns an array of User objects
+//     */
+//    public function getUserConnected(string $lastName, string $firstName): array
+//    {
+//        return $this->createQueryBuilder('u')
+//            ->andWhere('u.userLastName = :lastName')
+//            ->andWhere("u.userFirstName = :firstName")
+//            ->setParameter('lastName', $lastName)
+//            ->setParameter("firstName", $firstName)
+//            ->getQuery()
+//            ->getResult()
+//        ;
+//    }
+
 //    /**
 //     * @return User[] Returns an array of User objects
 //     */
