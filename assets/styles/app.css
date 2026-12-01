@@ -10,6 +10,14 @@ body {
         "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
+.alert {
+    text-align: center;
+}
+
+.alert-danger {
+    color: red;
+}
+
 a {
     text-decoration: none;
     color: azure;
