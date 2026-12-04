@@ -13,14 +13,9 @@ use Symfony\Component\Routing\Attribute\Route;
 final class BoardGameController extends AbstractController
 {
     #[Route('/board_game', name: 'app_board_game')]
-    public function showBoardGame(BoardGameRepository $boardGameRepository): Response
+    public function showBoardGame(): Response
     {
-        // get all the board games
-        $boardGames = $boardGameRepository->findAll();
-
-        return $this->render('board_game/index.html.twig', [
-            'boardGames' => $boardGames,
-        ]);
+        return $this->render('board_game/index.html.twig');
     }
 
     #[Route('/board-game/{id}/modify', name: 'board_game_modify', requirements: ["id" => "\d+"], methods:['POST', 'GET'])]

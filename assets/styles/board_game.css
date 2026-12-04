@@ -8,6 +8,21 @@
     text-align: center;
 }
 
+.category-div {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.category-select {
+    background-color: rgb(203, 203, 203);
+    width: calc(150px - 25px);
+    height: 50px;
+    border-radius: 15px;
+    font-family:
+        "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
 .boardgame-list {
     justify-content: center;
     display: flex;

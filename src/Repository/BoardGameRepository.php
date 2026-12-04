@@ -16,6 +16,24 @@ class BoardGameRepository extends ServiceEntityRepository
         parent::__construct($registry, BoardGame::class);
     }
 
+    /**
+     * @return BoardGame[]
+     */
+    public function findByCategoryName(?string $categoryName = null): array
+    {
+        $queryBuilder = $this->createQueryBuilder('boardGame')
+            ->leftJoin('boardGame.category', 'category')
+            ->addSelect('category');
+
+        if ($categoryName !== null && $categoryName !== '') {
+            $queryBuilder
+                ->andWhere('category.categoryName = :categoryName')
+                ->setParameter('categoryName', $categoryName);
+        }
+
+        return $queryBuilder->getQuery()->getResult();
+    }
+
 
 //    /**
 //     * @return BoardGame[] Returns an array of BoardGame objects

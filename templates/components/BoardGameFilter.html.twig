@@ -1,7 +1,25 @@
 <div{{ attributes }}>
-    <select data-model="categoryName">
-        {% for category in this.category %}
-            <option value="{{ category.categoryName }}">{{ category.categoryName }}</option>
-        {% endfor %}
-    </select>
+    <div class="category-div">
+        <select data-model="category" class="category-select">
+            <option value="" {{ this.category is empty ? 'selected' : '' }}>All categories</option>
+            {% for category in this.categories %}
+                <option value="{{ category.categoryName }}" {{ this.category == category.categoryName ? 'selected' : '' }}>{{ category.categoryName }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    {% if this.boardGames is empty %}
+        <p>No board games found.</p>
+    {% else %}
+        <ul class="boardgame-list">
+            {% for boardGame in this.boardGames %}
+                <li class="boardgame-title">
+                    {{ boardGame.title }}
+                    <br>
+                    Description:
+                    {{ boardGame.description }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
 </div>

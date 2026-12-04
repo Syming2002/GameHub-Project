@@ -16,19 +16,6 @@ class CategoryRepository extends ServiceEntityRepository
         parent::__construct($registry, Category::class);
     }
 
-    /**
-    * @return Category[] Returns an array of Category objects
-    */
-   public function filterBoardGameByCategory(): array
-   {
-       return $this->createQueryBuilder('c')
-            ->andWhere('c.categoryName = :categoryName')
-            ->setParameter('categoryName', $categoryName)
-            ->getQuery()
-            ->getResult()
-       ;
-   }
-
 //    /**
 //     * @return Category[] Returns an array of Category objects
 //     */

@@ -13,23 +13,9 @@
             <p class="alert alert-success">{{ message }}</p>
         {% endfor %}
         
-        {% if boardGames is empty %}
-            <p>No board games found</p>
-        {% else %}
-            {{ component("BoardGameFilter") }}
-                <ul class="boardgame-list">
-                    {% for boardGame in boardGames %}
-                        <li class="boardgame-title">
-                            {{ boardGame.title }}
-                            <br>
-                            Description:
-                            {{ boardGame.description }}
-                        </li>
-                    {% endfor %}
-                </ul>
-                <div class="party-game-div">
-                    <a class="party-game-link" href="{{ path("app_party_game") }}">Back to party game list</a>
-                </div>
+        {{ component("BoardGameFilter") }}
+        <div class="party-game-div">
+            <a class="party-game-link" href="{{ path("app_party_game") }}">Back to party game list</a>
         </div>
-    {% endif %}
+    </div>
 {% endblock %}
