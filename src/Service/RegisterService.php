@@ -34,7 +34,6 @@ class RegisterService {
         $user->setUserEmail($dto->email);
         $user->setUserPassword($this->hasher->hashPassword($user, $dto->password));
         $user->setUserType(["ROLE_USER"]);
-        $user->setIsVerified(false);
 
         $this->em->persist($user);
         $this->em->flush();

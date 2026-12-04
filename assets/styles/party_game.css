@@ -1,9 +1,11 @@
 .party-game-title {
     color: white;
     text-align: center;
+    margin-bottom: 25px;
 }
 
 .inner-card-div {
+    text-align: center;
     display: flex;
     flex-direction: column;
     background-color: darkgoldenrod;
@@ -14,7 +16,9 @@
     min-height: 350px;
     border-radius: 15px;
     width: 250px;
+    gap: 50px;
 }
+
 .book-button {
     font-family:
         "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
@@ -41,12 +45,17 @@
     justify-content: center;
     margin-top: 25px;
 }
+.search-input {
+    border-radius: 25px;
+    text-align: center;
+}
 .booking-div {
     display: flex;
     justify-content: center;
     margin-top: 25px;
+    gap: 30px;
 }
-.booking-link {
+.link {
     background-color: rgb(203, 203, 203);
     color: black;
     text-decoration: none;
@@ -56,7 +65,7 @@
     transition: transform ease 0.5s;
 }
 
-.booking-link:hover {
+.link:hover {
     transform: translateY(-5px);
     background-color: rgb(216, 216, 216);
     transition:

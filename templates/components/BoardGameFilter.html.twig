@@ -1,0 +1,7 @@
+<div{{ attributes }}>
+    <select data-model="categoryName">
+        {% for category in this.category %}
+            <option value="{{ category.categoryName }}">{{ category.categoryName }}</option>
+        {% endfor %}
+    </select>
+</div>

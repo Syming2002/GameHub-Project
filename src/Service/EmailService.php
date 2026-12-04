@@ -18,7 +18,7 @@ class EmailService {
             ->to($to)
             ->subject("Verify your adress mail")
             ->html('<h1>Wlecome in Game Hub !</h1>
-                    <p>To active your account click on this link: </p>
+                    <p>To active your account click on this link below: </p>
                     <p><a href="' . htmlspecialchars($urlConfirmation, ENT_QUOTES, 'UTF-8') . '">Verify my account</a></p>');
         $this->mailer->send($email);
 

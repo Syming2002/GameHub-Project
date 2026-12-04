@@ -73,4 +73,6 @@ final class BoardGameController extends AbstractController
 
         return $this->redirectToRoute("app_board_game");
     }
+
+    
 }

@@ -2,34 +2,34 @@
 
 {% block title %}All Board Games{% endblock %}
 
-{% block stylesheets %}
-
-    <style>
-        .boardgame-list {
-            display: flex;
-            gap: calc(35px - 15px);
-        }
-    </style>
-
-{% endblock %}
-
 {% block body %}
 
-    <h1>Board Games</h1>
-    {% for message in app.flashes('error') %}
-        <p class="alert alert-danger">{{ message }}</p>
-    {% endfor %}
-    {% for message in app.flashes('success') %}
-        <p class="alert alert-success">{{ message }}</p>
-    {% endfor %}
-
-    {% if boardGames is empty %}
-        <p>No board games found</p>
-    {% else %}
-        <ul class="boardgame-list">
-            {% for boardGame in boardGames %}
-                <li>{{ boardGame.title }}</li>
-            {% endfor %}
-        </ul>
+    <div class="board-game-wrapper">
+        <h1 class="board-game-title">Board Games</h1>
+        {% for message in app.flashes('error') %}
+            <p class="alert alert-danger">{{ message }}</p>
+        {% endfor %}
+        {% for message in app.flashes('success') %}
+            <p class="alert alert-success">{{ message }}</p>
+        {% endfor %}
+        
+        {% if boardGames is empty %}
+            <p>No board games found</p>
+        {% else %}
+            {{ component("BoardGameFilter") }}
+                <ul class="boardgame-list">
+                    {% for boardGame in boardGames %}
+                        <li class="boardgame-title">
+                            {{ boardGame.title }}
+                            <br>
+                            Description:
+                            {{ boardGame.description }}
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div class="party-game-div">
+                    <a class="party-game-link" href="{{ path("app_party_game") }}">Back to party game list</a>
+                </div>
+        </div>
     {% endif %}
 {% endblock %}

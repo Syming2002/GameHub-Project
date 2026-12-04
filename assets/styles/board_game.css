@@ -1,0 +1,32 @@
+.board-game-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.board-game-title {
+    text-align: center;
+}
+
+.boardgame-list {
+    justify-content: center;
+    display: flex;
+    gap: calc(50px - 15px);
+}
+
+.boardgame-title {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: darkgoldenrod;
+    width: fit-content;
+    padding: 25px;
+    height: 375px;
+    width: calc(250px - 75px);
+    border-radius: 15px;
+    box-shadow: 2px 2px 8px gold;
+    list-style-type: none;
+    gap: 15px;
+}

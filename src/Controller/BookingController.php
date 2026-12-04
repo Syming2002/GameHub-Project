@@ -75,7 +75,7 @@ final class BookingController extends AbstractController
         $entityManager->flush();
 
         $this->addFlash('success', sprintf(
-            'Your booking has been confirmed for %s.',
+            'Your booking has been confirmed on %s.',
             $date->format('d/m/Y')
         ));
 
