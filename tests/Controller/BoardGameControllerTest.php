@@ -13,4 +13,6 @@ final class BoardGameControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
     }
+
+    
 }
